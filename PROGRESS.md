@@ -127,6 +127,23 @@
   语义修复（on-failure 对 TERM 躺平 → always）
 - 双 tag：Rv1.0.0-preview3 / Rv0.9.1，双发行包就绪
 
+### 十一、1.0.0-RC2：V1.0 发布候选 2（2026-12-19）
+
+- **V1.0 分支**（1.0.0 发布线）从 RC1 前移：回迁 WebUI 滚动修复
+  （`f2762e4`）+ RC2 版本戳（`c8e7304`）；master 转 1.1.0-dev1 开发线
+  （`e48705f`，同一 WebUI 修复已在）；
+- WebUI 无法滚动根因：FluentUI `lib.module.js` 运行时经
+  `adoptedStyleSheets` 注入 `default-fuib.css`（`body{height:100dvh;
+  overflow:hidden}`）；修复：body 挂 `no-fuib-style` + 补基础样式；
+  服务端已换装，VNC Firefox 滚轮实测通过；
+- QQ 热更新 3.2.35→3.2.36-55723：运行时文件迁至
+  `~/.config/QQ/versions/<curVersion>/`（`application.json` 完整性清单
+  覆盖四文件，不可改写）；入口仍在 `/opt` package.json main；
+  JS 桥 **0.5.2**（桥仓 `a891d31`）新增活动版本目录 wrapper 候选解析 +
+  重试绑定；实机部署验证：`boot spawned 1 slot`、helloUin=2074696141、
+  `bridgeConnected:true`；
+- 发版资产：服务端 `1.0.0-RC2` + JS 桥 0.5.2 + Headless 0.9.1 同页。
+
 ### 红线重申（不变）
 
 不实现任何金钱相关功能（钱包/红包/转账/支付 API、`WALLET` 消息元素、

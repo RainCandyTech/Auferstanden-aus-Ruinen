@@ -7,6 +7,17 @@
     <title>AaR WebUI</title>
     <link href="_content/Microsoft.FluentUI.AspNetCore.Components/Microsoft.FluentUI.AspNetCore.Components.bundle.scp.css" rel="stylesheet" />
     <style>
+        /* FluentUI 的 default-fuib.css 会给 body 设 height:100dvh; overflow:hidden（为
+           FluentLayout 应用壳设计）。本面板是文档流布局，body 上挂 no-fuib-style
+           让 FluentUI JS 不注入该样式表，这里补回必要的基础重置并恢复页面滚动。 */
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; height: auto; min-height: 100%; }
+        html { overflow-y: auto; }
+        body { overflow-y: auto; font-family: var(--fontFamilyBase, system-ui, sans-serif);
+               font-size: var(--fontSizeBase300, 14px); line-height: var(--lineHeightBase300, 1.4);
+               color: var(--colorNeutralForeground1, #eee); background-color: var(--colorNeutralBackground1, #1b1b1b);
+               scrollbar-color: var(--colorNeutralForeground4, #777) var(--colorNeutralBackground2, #222); }
+        [hidden] { display: none !important; }
         /* 面板补充样式（Fluent 体系之外的最小增补） */
         .topbar { display: flex; align-items: center; gap: 28px; padding: 14px 24px;
                   border-bottom: 1px solid var(--neutral-stroke-rest); position: sticky; top: 0;
@@ -51,7 +62,7 @@
         .muted { opacity: .65; font-size: 12px; }
     </style>
 </head>
-<body data-theme="dark">
+<body data-theme="dark" no-fuib-style="no-fuib-style">
     <Routes />
     <script src="_framework/blazor.web.js"></script>
 </body>
